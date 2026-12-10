@@ -45,6 +45,52 @@ Creates a panel of normal for the CNV caller Jumble.
 
 ---
 
+## [jumblecnv_count](https://github.com/ClinSeq/JumbleCNV)
+Create read count files from bam files used for JumbleCNV reference creation.
+
+### :snake: Rule
+
+#SNAKEMAKE_RULE_SOURCE__jumblecnv__jumblecnv_count#
+
+#### :left_right_arrow: input / output files
+
+#SNAKEMAKE_RULE_TABLE__jumblecnv__jumblecnv_count#
+
+### :wrench: Configuration
+
+#### Software settings (`config.yaml`)
+
+#CONFIGSCHEMA__jumblecnv_count#
+
+#### Resources settings (`resources.yaml`)
+
+#RESOURCESSCHEMA__jumblecnv_count#
+
+---
+
+## [jumblecnv_reference](https://github.com/ClinSeq/JumbleCNV)
+Creates a reference panel of normals for the CNV caller JumbleCNV, the successor of Jumble.
+
+### :snake: Rule
+
+#SNAKEMAKE_RULE_SOURCE__jumblecnv__jumblecnv_reference#
+
+#### :left_right_arrow: input / output files
+
+#SNAKEMAKE_RULE_TABLE__jumblecnv__jumblecnv_reference#
+
+### :wrench: Configuration
+
+#### Software settings (`config.yaml`)
+
+#CONFIGSCHEMA__jumblecnv_reference#
+
+#### Resources settings (`resources.yaml`)
+
+#RESOURCESSCHEMA__jumblecnv_reference#
+
+---
+
 ## [ichorcna_offtarget_read_counter](https://github.com/shahcompbio/hmmcopy_utils)
 Create per-sample read count wig files from bam files, used for ichorCNA off-target panel of normals creation.
 

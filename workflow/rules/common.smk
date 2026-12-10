@@ -74,6 +74,14 @@ def get_counts(samples, units):
     return count_list
 
 
+def get_jumblecnv_counts(samples, units):
+    return [
+        "references/jumblecnv_count/%s_%s.bam.counts.RDS" % (sample, unit_type)
+        for sample in get_samples(samples)
+        for unit_type in get_unit_types(units, sample)
+    ]
+
+
 def get_ichorcna_wigs(samples, units):
     wig_list = [
         "references/ichorcna_offtarget_read_counter/%s_%s.wig" % (sample, unit_type)
@@ -163,5 +171,6 @@ def compile_output_list(wildcards):
         # "references/purecn_normal_db/output/mapping_bias.rds",
         # "references/purecn_interval_file/targets_intervals.txt",
         # "references/jumble_reference/twist_DNA_solid.chr1.annotated.bed.reference.RDS",
+        # "references/jumblecnv_reference/twist_DNA_solid.chr1.annotated.bed.reference.RDS",
         # "references/ichorcna_offtarget_panel_of_normals/ichorcna_offtarget_PoN_median.rds",
     ]
