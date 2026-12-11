@@ -65,18 +65,9 @@ def get_bais(units: pd.DataFrame) -> typing.List[str]:
     return [f"{bam_string}.bai" for bam_string in get_units_column(units, "bam")]
 
 
-def get_counts(samples, units):
-    count_list = [
-        "references/jumble_count/%s_%s.bam.counts.RDS" % (sample, unit_type)
-        for sample in get_samples(samples)
-        for unit_type in get_unit_types(units, sample)
-    ]
-    return count_list
-
-
-def get_jumblecnv_counts(samples, units):
+def get_counts(samples, units, rule="jumble_count"):
     return [
-        "references/jumblecnv_count/%s_%s.bam.counts.RDS" % (sample, unit_type)
+        f"references/{rule}/{sample}_{unit_type}.bam.counts.RDS"
         for sample in get_samples(samples)
         for unit_type in get_unit_types(units, sample)
     ]

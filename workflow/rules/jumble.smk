@@ -46,13 +46,13 @@ rule jumble_reference:
     params:
         annotation=config.get("jumble_reference", {}).get("annotation", ""),
         bed=config.get("reference", {}).get("design_bed", ""),
-        input_dir=lambda wildcards, input: os.path.dirname(input[0]),
+        input_dir="references/jumble_reference/count_files",
     log:
         "references/jumble_reference/%s.reference.RDS.output.log"
         % config.get("reference", {}).get("design_bed", "").split("/")[-1],
     benchmark:
         repeat(
-            f"references/jumble_reference/%s.reference.RDS.output.benchmark.tsv"
+            "references/jumble_reference/%s.reference.RDS.output.benchmark.tsv"
             % config.get("reference", {}).get("design_bed", "").split("/")[-1],
             config.get("jumble_reference", {}).get("benchmark_repeats", 1),
         )
@@ -68,7 +68,10 @@ rule jumble_reference:
     message:
         "{rule}: from jumble count files make a PoN {output.PoN}"
     shell:
-        "(Rscript /Jumble/jumble-reference.R "
+        "(rm -rf {params.input_dir} && "
+        "mkdir -p {params.input_dir} && "
+        "ln -sr {input.count_files} {params.input_dir}/ && "
+        "Rscript /Jumble/jumble-reference.R "
         "-i {params.input_dir} "
         "-a {params.annotation} "
         "-o {output.PoN} "

@@ -45,13 +45,13 @@ rule jumblecnv_count:
 
 rule jumblecnv_reference:
     input:
-        count_files=get_jumblecnv_counts(samples, units),
+        count_files=get_counts(samples, units, rule="jumblecnv_count"),
     output:
         PoN="references/jumblecnv_reference/%s.reference.RDS" % config.get("reference", {}).get("design_bed", "").split("/")[-1],
     params:
         annotation=config.get("jumblecnv_reference", {}).get("annotation", "biomart"),
         extra=config.get("jumblecnv_reference", {}).get("extra", ""),
-        input_dir=lambda wildcards, input: os.path.dirname(input.count_files[0]),
+        input_dir="references/jumblecnv_reference/count_files",
     log:
         "references/jumblecnv_reference/%s.reference.RDS.output.log"
         % config.get("reference", {}).get("design_bed", "").split("/")[-1],
@@ -73,7 +73,10 @@ rule jumblecnv_reference:
     message:
         "{rule}: from JumbleCNV count files make a reference {output.PoN}"
     shell:
-        "(Rscript /JumbleCNV/jumble-reference.R "
+        "(rm -rf {params.input_dir} && "
+        "mkdir -p {params.input_dir} && "
+        "ln -sr {input.count_files} {params.input_dir}/ && "
+        "Rscript /JumbleCNV/jumble-reference.R "
         "-i {params.input_dir} "
         "-a {params.annotation} "
         "-o {output.PoN} "
