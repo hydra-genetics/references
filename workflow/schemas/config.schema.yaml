@@ -281,6 +281,37 @@ properties:
         type: string
         description: path to output directory
 
+  jumblecnv_count:
+    type: object
+    description: parameters for jumblecnv_count
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      extra:
+        type: string
+        description: parameters that should be forwarded to jumble-count.R
+
+  jumblecnv_reference:
+    type: object
+    description: parameters for jumblecnv_reference
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      annotation:
+        type: string
+        description: annotation source, 'biomart' or path to an annotation RDS file
+      extra:
+        type: string
+        description: parameters that should be forwarded to jumble-reference.R
+
   msisensor_pro_scan:
     type: object
     properties:
