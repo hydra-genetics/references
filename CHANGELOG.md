@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.0](https://github.com/hydra-genetics/references/compare/v1.2.0...v1.3.0) (2026-12-11)
+
+
+### Features
+
+* added jumblecnv which is jumble reworked ([81d0706](https://github.com/hydra-genetics/references/commit/81d07063d34e61055d32044f72935db86fdf1341))
+* added jumblecnv which is jumble reworked ([7e96d7b](https://github.com/hydra-genetics/references/commit/7e96d7b670648e4f78e692d93f8648a46c506794))
+
+
+### Bug Fixes
+
+* adressing review comments ([d4e9b4c](https://github.com/hydra-genetics/references/commit/d4e9b4c1c18248b9bae1010cdace4bfddda21c59))
+* jsonschema does not have float ([90be93f](https://github.com/hydra-genetics/references/commit/90be93ffe92f95540f60406f0e7dcbd184a13f33))
+* jsonschema does not have float format ([90be93f](https://github.com/hydra-genetics/references/commit/90be93ffe92f95540f60406f0e7dcbd184a13f33))
+
 ## [1.2.0](https://github.com/hydra-genetics/references/compare/v1.1.0...v1.2.0) (2026-08-24)
 
 
