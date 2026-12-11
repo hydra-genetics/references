@@ -140,3 +140,44 @@ properties:
           PoN:
             type: string
             description: Panel of normal reference used by the CNV caller Jumble
+
+  jumblecnv_count:
+    type: object
+    description: input and output parameters for jumblecnv_count
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          bam:
+            type: string
+            description: bam file
+          bai:
+            type: string
+            description: bam index file
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          counts:
+            type: string
+            description: read counts per bin for reference creation with jumblecnv_reference
+
+  jumblecnv_reference:
+    type: object
+    description: input and output parameters for jumblecnv_reference
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          count_files:
+            type: string
+            description: list of read count files created by jumblecnv_count
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          PoN:
+            type: string
+            description: reference panel of normals used by the CNV caller JumbleCNV
